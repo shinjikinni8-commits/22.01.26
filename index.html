@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>React Photos Gallery – ДЗ #3</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 32px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 320px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-info {
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .photo-info h3 {
+            margin: 0 0 8px;
+            font-size: 1.35rem;
+            color: #111;
+        }
+
+        .photo-info p {
+            margin: 0;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        const photos = [
+            {
+                title: "Will Wood",
+                src: "https://i.scdn.co/image/ab676161000051742702dafc674ffa30e9723bc7",
+                caption: "cabaret, dark cabaret, indie, indie pop."
+            },
+            {
+                title: "Diablo Swing Orchestra (DSO)",
+                src: "https://unleashthefuries.wordpress.com/wp-content/uploads/2011/06/sop-2011.jpg",
+                caption: "avant-garde metal, symphonic metal, progressive metal, avant-garde, jazz, swing, progressive rock, cabaret."
+            },
+            {
+                title: "Caravan Palace",
+                src: "https://lh5.googleusercontent.com/proxy/h7Qf2AAVtBNwiJEhwKknGFaVWs3qHPNj1X5cEIf_8gPqL5yPEZhge-3jkaROCa3ivTi-emvN8v3Nd8D0OzLt1JlIpBaN03okc70P3cKYnmZyVA5pNNk-TLftirD0ZHBsZxiMKQ",
+                caption: "electro swing, jazz, electronic."
+            }
+        ];
+
+        function PhotoCard({ title, src, caption }) {
+            return (
+                <div className="photo-card">
+                    <img src={src} alt={title} />
+                    <div className="photo-info">
+                        <h3>{title}</h3>
+                        <p>{caption}</p>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div>
+                    <h1>Jazz Gallery</h1>
+                    <div className="gallery">
+                        {photos.map((photo, index) => (
+                            <PhotoCard
+                                key={index}
+                                title={photo.title}
+                                src={photo.src}
+                                caption={photo.caption}
+                            />
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+
+    </script>
+
+</body>
+
+</html>
